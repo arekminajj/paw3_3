@@ -2,13 +2,42 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>3_1</title>
-    <link rel="stylesheet" href="style.css">
+    <title>paw</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 30px;
+      }
+      input {
+        padding: 8px;
+        width: 250px;
+        font-size: 16px;
+      }
+      button {
+        padding: 8px 15px;
+        font-size: 16px;
+      }
+      #gifContainer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+        gap: 10px;
+      }
+      #gifContainer img {
+        max-width: 200px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+    </style>
   </head>
   <body>
-    <img id="random_gif" src="" alt="Random gif" />
-         
-    </div>
+    <input type="text" id="searchInput" placeholder="Szukaj">
+    <button id="searchBtn">Szukaj</button>
+
+    <div id="gifContainer"></div>
+
     <script src="script.js"></script>
   </body>
 </html>

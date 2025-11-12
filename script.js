@@ -1,9 +1,19 @@
-window.onload= function() {
-  fetch('https://api.giphy.com/v1/gifs/random?api_key=6tB3wpUycQrLixHMcGuaxkEe1psy1EKo&rating=g')
-    .then(r => r.json())
-    .then(data => {
-      var random_gif = document.getElementById("random_gif");
+const API_KEY = "6tB3wpUycQrLixHMcGuaxkEe1psy1EKo";
 
-      random_gif.src = data.data.images.original.url;
+document.getElementById("searchBtn").addEventListener("click", () => {
+  const query = document.getElementById("searchInput").value.trim();
+
+  fetch(`https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${encodeURIComponent(query)}&limit=20&rating=g`)
+    .then(response => response.json())
+    .then(data => {
+      const container = document.getElementById("gifContainer");
+      container.innerHTML = "";
+
+
+      data.data.forEach(gif => {
+        const img = document.createElement("img");
+        img.src = gif.images.fixed_width.url;
+        container.appendChild(img);
+      });
     });
-};
+});
